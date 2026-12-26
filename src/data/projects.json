@@ -1,12 +1,21 @@
 [
   {
+    "id": "the-gun-battle",
+    "title": "The Gun Battle",
+    "category": "thumbnails",
+    "thumbnail": "/images/bzz.jpg",
+    "featured": false,
+    "published": true,
+    "order": 1
+  },
+  {
     "id": "glowing-cave",
     "title": "Glowing Cave",
     "category": "thumbnails",
     "thumbnail": "/images/dune1.jpg",
     "featured": false,
     "published": true,
-    "order": 1
+    "order": 2
   },
   {
     "id": "the-battle",
@@ -15,7 +24,7 @@
     "thumbnail": "/images/nice-thu4141mb.jpg",
     "featured": false,
     "published": true,
-    "order": 2
+    "order": 3
   },
   {
     "id": "the-king-s-war",
@@ -24,7 +33,7 @@
     "thumbnail": "/images/vzzz.jpg",
     "featured": false,
     "published": true,
-    "order": 3
+    "order": 4
   },
   {
     "id": "they-lied",
@@ -33,7 +42,7 @@
     "thumbnail": "/images/zbzbb.jpg",
     "featured": false,
     "published": true,
-    "order": 4
+    "order": 5
   },
   {
     "id": "ultimate-powers-series",
@@ -42,7 +51,7 @@
     "thumbnail": "/images/ultimate-powers-series.jpg",
     "featured": false,
     "published": true,
-    "order": 5
+    "order": 6
   },
   {
     "id": "strongest",
@@ -51,7 +60,7 @@
     "thumbnail": "/images/strongest.png",
     "featured": false,
     "published": true,
-    "order": 6
+    "order": 7
   },
   {
     "id": "oblivion-smp",
@@ -60,7 +69,7 @@
     "thumbnail": "/images/oblivion-smp.jpg",
     "featured": false,
     "published": true,
-    "order": 7
+    "order": 8
   },
   {
     "id": "god-armor",
@@ -69,7 +78,7 @@
     "thumbnail": "/images/god-armor.jpg",
     "featured": false,
     "published": true,
-    "order": 8
+    "order": 9
   },
   {
     "id": "illegal-chicken",
@@ -78,7 +87,7 @@
     "thumbnail": "/images/illegal-chicken.jpg",
     "featured": false,
     "published": true,
-    "order": 9
+    "order": 10
   },
   {
     "id": "ruined",
@@ -87,7 +96,7 @@
     "thumbnail": "/images/ruined.jpg",
     "featured": false,
     "published": true,
-    "order": 10
+    "order": 11
   },
   {
     "id": "sharpness-x-sword",
@@ -96,7 +105,7 @@
     "thumbnail": "/images/sharpness-x-sword.jpg",
     "featured": false,
     "published": true,
-    "order": 11
+    "order": 12
   },
   {
     "id": "final-silent-smp-application-for-client",
