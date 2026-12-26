@@ -19,12 +19,13 @@
     "category": "short-form",
     "thumbnail": "/images/pokemon-short-for-client-poster.jpg",
     "video": "/videos/pokemon-short-for-client.mp4",
+    "preview": "/videos/pokemon-short-for-client-clip-56a4ba.mp4",
+    "silent": true,
+    "music": "epic",
     "duration": "2:18",
     "featured": false,
     "published": true,
-    "order": 2,
-    "preview": "/videos/pokemon-short-for-client-clip-56a4ba.mp4",
-    "silent": true
+    "order": 2
   },
   {
     "id": "final-build-edited-short",
