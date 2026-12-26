@@ -1,5 +1,33 @@
 [
   {
+    "id": "final-edit-video-for-client-tree-house",
+    "title": "final edit video for client tree house",
+    "category": "long-form",
+    "thumbnail": "/images/final-edit-video-for-client-tree-house.jpg",
+    "video": "https://drive.google.com/file/d/1lOIC4qOMT3Zy-BRhS_NAXk74Wqy3DxdZ/view",
+    "featured": false,
+    "published": true,
+    "order": 1
+  },
+  {
+    "id": "this-youtuber-called-me-bad-at-minecraft-so-i-prov",
+    "title": "This YouTuber called me bad at MINECRAFT so I proved him wrong",
+    "category": "long-form",
+    "video": "https://www.youtube.com/watch?v=R4M0pOlA35o",
+    "featured": false,
+    "published": true,
+    "order": 2
+  },
+  {
+    "id": "300-players-2-kings-1-crown-minecraft-s-biggest-wa",
+    "title": "300 Players, 2 Kings, 1 Crown… Minecraft’s Biggest War!",
+    "category": "long-form",
+    "video": "https://www.youtube.com/watch?v=LLvBE8ecgDY",
+    "featured": false,
+    "published": true,
+    "order": 3
+  },
+  {
     "id": "the-wither-storm",
     "title": "The Wither Storm",
     "category": "thumbnails",
@@ -146,24 +174,6 @@
     "published": true,
     "order": 1,
     "preview": "/videos/final-silent-smp-application-for-client-clip-1e3a9d.mp4"
-  },
-  {
-    "id": "this-youtuber-called-me-bad-at-minecraft-so-i-prov",
-    "title": "This YouTuber called me bad at MINECRAFT so I proved him wrong",
-    "category": "long-form",
-    "video": "https://www.youtube.com/watch?v=R4M0pOlA35o",
-    "featured": false,
-    "published": true,
-    "order": 1
-  },
-  {
-    "id": "300-players-2-kings-1-crown-minecraft-s-biggest-wa",
-    "title": "300 Players, 2 Kings, 1 Crown… Minecraft’s Biggest War!",
-    "category": "long-form",
-    "video": "https://www.youtube.com/watch?v=LLvBE8ecgDY",
-    "featured": false,
-    "published": true,
-    "order": 2
   },
   {
     "id": "the-empty-city-cinematics",
