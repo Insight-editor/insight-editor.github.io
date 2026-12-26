@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync } from
 import { homedir, setPriority } from "node:os";
 import { basename, delimiter, dirname, isAbsolute, join, parse } from "node:path";
 import { publicFile } from "./content";
+import { withDrive } from "./drive";
 
 export const VIDEO = /\.(mp4|mov|mkv|webm|m4v|avi)$/i;
 const MB = 1048576;
@@ -88,10 +89,14 @@ export async function peek(path: string): Promise<{ seconds: number; still: stri
   return { seconds, still: `data:image/jpeg;base64,${still.toString("base64")}` };
 }
 
-/** Four short scenes from across the video, silent and small, so a visitor sees what it's like within a moment. */
-export async function clip(source: string, path: string) {
+/** Four short scenes from across the video, small, so a visitor sees what it's like within a moment. The sound is one unbroken piece. Tells whether the video is silent. */
+export async function clip(source: string, path: string): Promise<{ silent: boolean }> {
   const signal = AbortSignal.timeout(5 * 60_000);
-  const { seconds } = await probe(source);
+  return source.startsWith("https://drive.") ? withDrive(source, signal, (local) => cut(local, path, signal)) : cut(source, path, signal);
+}
+
+async function cut(source: string, path: string, signal: AbortSignal) {
+  const { seconds, audio } = await probe(source);
   const part = 2.2;
   const starts = seconds < 12 ? [0] : [0.12, 0.34, 0.56, 0.78].map((x) => x * seconds);
   const length = seconds < 12 ? Math.min(8, seconds) : part;
@@ -99,11 +104,19 @@ export async function clip(source: string, path: string) {
   mkdirSync(publicFile("/videos"), { recursive: true });
   const shape = "scale='if(gt(iw,ih),trunc(min(1280,iw)/2)*2,-2)':'if(gt(iw,ih),-2,trunc(min(1080,ih)/2)*2)',fps=30,setsar=1,format=yuv420p";
   const graph = `${starts.map((_, i) => `[${i}:v:0]${shape}[v${i}]`).join(";")};${starts.map((_, i) => `[v${i}]`).join("")}concat=n=${starts.length}:v=1[v]`;
+  // One more input, only for the sound, from the second scene on. Every clip ends up about equally loud, with soft ends.
+  const total = length * starts.length;
+  const heard = audio ? `;[${starts.length}:a:0]loudnorm=I=-18:TP=-2,aresample=48000,afade=t=in:d=0.25,afade=t=out:st=${(total - 0.4).toFixed(2)}:d=0.4[a];${[...starts, 0].map((_, i) => `[${i}:a:0]aresample=8000,aformat=sample_fmts=s16:channel_layouts=mono[q${i}]`).join(";")};${[...starts, 0].map((_, i) => `[q${i}]`).join("")}concat=n=${starts.length + 1}:v=0:a=1[q]` : "";
+  const inputs = [...starts.map((at) => [at, length]), ...(audio ? [[starts[1] ?? 0, total]] : [])];
   try {
     // From Google Drive, only these seconds are read, not the whole file.
-    await run("ffmpeg", ["-v", "error", "-y", ...starts.flatMap((at) => ["-ss", at.toFixed(2), "-t", String(length), "-i", source]), "-filter_complex", graph, "-map", "[v]", "-an", "-map_metadata", "-1",
-      "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-maxrate", "2200k", "-bufsize", "4400k", "-g", "60", "-movflags", "+faststart", "-f", "mp4", temp], signal);
+    const samples = await run("ffmpeg", ["-v", "error", "-y", ...inputs.flatMap(([at, long]) => ["-ss", at.toFixed(2), "-t", long.toFixed(2), "-i", source]), "-filter_complex", graph + heard, "-map", "[v]", ...(audio ? ["-map", "[a]", "-c:a", "aac", "-b:a", "128k", "-ac", "2"] : []), "-map_metadata", "-1",
+      "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-maxrate", "2200k", "-bufsize", "4400k", "-g", "60", "-movflags", "+faststart", "-f", "mp4", temp, ...(audio ? ["-map", "[q]", "-f", "s16le", "pipe:1"] : [])], signal);
     renameSync(temp, publicFile(path));
+    // The same parts once more as plain numbers: nothing above -60 dB anywhere means there is nothing to hear.
+    let peak = 0;
+    for (let i = 0; i + 1 < samples.length; i += 2) peak = Math.max(peak, Math.abs(samples.readInt16LE(i)));
+    return { silent: peak < 33 };
   } catch (e) {
     rmSync(temp, { force: true });
     throw e;

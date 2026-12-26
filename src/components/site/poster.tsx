@@ -1,16 +1,18 @@
 "use client";
 
+import { Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { preconnect } from "react-dom";
 import { driveFile, driveUrl, playable, youtubeId } from "@/lib/media";
 import { asset } from "@/lib/site";
+import { loadMusic, needsMusic, playAloud, setSound, startMusic, stopMusic, useSound } from "@/lib/sound";
 import type { Work } from "@/lib/types";
 
 /** Id of the project whose picture is in view when the page opens; it skips lazy loading. */
 export const LeadContext = createContext<string | undefined>(undefined);
 
-/** What plays, without sound, while the card is hovered. */
+/** What plays while the card is hovered. */
 function previewOf(project: Work): { kind: "file" | "youtube"; src: string } | null {
   if (project.preview) return { kind: "file", src: asset(project.preview) };
   const id = youtubeId(project.video) ?? youtubeId(project.youtube);
@@ -47,7 +49,11 @@ export function Poster({ project, sizes, className = "", natural = false }: { pr
   const preview = previewOf(project);
   const kind = preview?.kind;
   const drive = driveFile(project.video);
-  const slow = drive && driveUrl(drive, "preview");
+  const slow = drive && !youtubeId(project.youtube) && driveUrl(drive, "preview");
+  const music = needsMusic(project);
+  const sound = useSound();
+  // The first click on the page itself allows sound, so the speaker acts on what it showed before the click.
+  const shown = useRef(false);
 
   useEffect(() => {
     if (!kind || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -62,14 +68,15 @@ export function Poster({ project, sizes, className = "", natural = false }: { pr
     io.observe(el);
     card.addEventListener("pointerenter", enter);
     card.addEventListener("pointerleave", leave);
-    card.addEventListener("click", leave);
+    const click = (e: MouseEvent) => { if (!(e.target as Element).closest("[data-speaker]")) leave(); };
+    card.addEventListener("click", click);
     return () => {
       clearTimeout(timer);
       clearTimeout(warming);
       io.disconnect();
       card.removeEventListener("pointerenter", enter);
       card.removeEventListener("pointerleave", leave);
-      card.removeEventListener("click", leave);
+      card.removeEventListener("click", click);
     };
   }, [kind, slow]);
 
@@ -78,20 +85,38 @@ export function Poster({ project, sizes, className = "", natural = false }: { pr
     if (!el) return;
     if (hover) {
       el.currentTime = 0;
-      el.play().catch(() => {});
+      if (music) el.play().catch(() => {});
+      else playAloud(el);
     } else el.pause();
-  }, [hover, near]);
+  }, [hover, near, music]);
 
-  // YouTube reports when the picture really moves; until then the poster stays on top.
+  useEffect(() => {
+    if (!music || !hover || !sound) return;
+    startMusic();
+    return stopMusic;
+  }, [music, hover, sound]);
+  // The speaker works at once, without starting the clip again.
+  useEffect(() => { if (hover && !music && video.current && !video.current.paused) video.current.muted = !sound; }, [hover, music, sound]);
+  useEffect(() => { if (music && near) loadMusic(); }, [music, near]);
+
+  // YouTube reports when the picture really moves; until then the poster stays on top. It starts silent, which is always
+  // allowed, and gets its sound once it plays.
   useEffect(() => {
     if (!hover || kind !== "youtube") return;
     const onMessage = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow || typeof e.data !== "string") return;
-      if (/"playerState":1\b|"event":"onStateChange","info":1\b/.test(e.data)) setPlaying(true);
+      if (/"playerState":1\b|"event":"onStateChange","info":1\b/.test(e.data)) {
+        setPlaying(true);
+      }
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, [hover, kind]);
+
+  useEffect(() => {
+    if (kind !== "youtube" || !playing) return;
+    for (const [func, args] of sound ? [["setVolume", [70]], ["unMute", []]] : [["mute", []]]) frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  }, [kind, playing, sound]);
 
   const look = `transition-opacity duration-300 ${playing ? "opacity-100" : "opacity-0"}`;
   return (
@@ -108,6 +133,13 @@ export function Poster({ project, sizes, className = "", natural = false }: { pr
         <span aria-hidden className={`yt-fill ${look}`}>
           <iframe ref={frame} src={preview!.src} title="" tabIndex={-1} allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" className={/\/shorts\//.test(project.video ?? "") ? "is-tall" : ""}
             onLoad={(e) => e.currentTarget.contentWindow?.postMessage('{"event":"listening","id":1}', "*")} />
+        </span>
+      )}
+      {/* Part of the card's button, so it isn't a button itself; it only matters to a mouse that is on the picture. */}
+      {hover && (
+        <span data-speaker aria-hidden title={sound ? "Mute" : "Turn sound on"} className="speaker"
+          onPointerDown={() => { shown.current = sound; }} onClick={(e) => { e.stopPropagation(); setSound(!shown.current); }}>
+          {sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
         </span>
       )}
     </div>

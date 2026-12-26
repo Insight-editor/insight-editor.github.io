@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Volume2, VolumeX, X } from "lucide-react";
 import Image from "next/image";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import imageLoader from "@/lib/image-loader";
-import { formatDate, playable, youtubeId } from "@/lib/media";
+import { driveFile, formatDate, playable, youtubeId } from "@/lib/media";
 import { asset, categoryBySlug } from "@/lib/site";
+import { needsMusic, playAloud, setSound, startMusic, stopMusic, useSound } from "@/lib/sound";
 import type { Work } from "@/lib/types";
 
 type Open = (items: Work[], index: number) => void;
@@ -22,7 +23,8 @@ export const metaOf = (p: Work, withType = true) =>
   ].filter(Boolean).join(", ");
 
 const layoutOf = (p: Work) => categoryBySlug(p.category)?.layout;
-const playOf = (p: Work) => (layoutOf(p) === "gallery" ? null : (playable(p.video) ?? playable(p.youtube)));
+/** YouTube goes before Google Drive, which stops playing a video for a while once many people have watched it. */
+const playOf = (p: Work) => (layoutOf(p) === "gallery" ? null : ((driveFile(p.video) && playable(p.youtube)) || playable(p.video) || playable(p.youtube)));
 
 function ratioOf(p: Work) {
   const play = playOf(p);
@@ -50,42 +52,35 @@ function fly(frame: HTMLElement, id: string, back = false) {
   return frame.animate(back ? [home, away] : [away, home], { duration: back ? 420 : 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: back ? "forwards" : "none" });
 }
 
-// The page inside Drive's frame needs a moment after loading before its player accepts a click: hence the 700 ms below.
+// The page inside Drive's frame needs a moment after loading to draw its player: hence the 700 ms below.
 /** The hover clip, still moving while the real player gets ready. */
-function Clip({ project, hidden }: { project: Work; hidden: boolean }) {
+function Clip({ project, hidden, aloud = false }: { project: Work; hidden: boolean; aloud?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [moving, setMoving] = useState(false);
   useEffect(() => {
-    if (hidden) ref.current?.pause();
-    else ref.current?.play().catch(() => {});
-  }, [hidden]);
+    const el = ref.current;
+    if (hidden) el?.pause();
+    else if (el && aloud) playAloud(el);
+    else el?.play().catch(() => {});
+  }, [hidden, aloud]);
   if (!project.preview) return null;
   return <video ref={ref} src={asset(project.preview)} muted loop autoPlay playsInline aria-hidden tabIndex={-1} onPlaying={() => setMoving(true)} className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${moving && !hidden ? "opacity-100" : "opacity-0"}`} />;
 }
 
 /**
- * Google Drive's player can't be started from outside and takes a few seconds to load. It loads underneath,
- * and what is drawn on top lets clicks through: the visitor's click lands on Drive's own player and starts it.
+ * Google Drive's player can't be started from outside and takes a few seconds to load. Until then the hover clip plays
+ * on top. After that Drive's own player is shown as it is, so that a click never lands on something the visitor can't see.
  */
 function DrivePlayer({ project, src }: { project: Work; src: string }) {
-  const frame = useRef<HTMLIFrameElement>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [started, setStarted] = useState(false);
-  useEffect(() => {
-    if (!loaded || started) return;
-    // Phones don't always tell that the player was tapped, so there it is shown as soon as it's ready.
-    if (matchMedia("(pointer: coarse)").matches) return setStarted(true);
-    const t = setInterval(() => { if (document.activeElement === frame.current) setStarted(true); }, 100);
-    return () => clearInterval(t);
-  }, [loaded, started]);
+  const [ready, setReady] = useState(false);
   return (
     <>
-      <iframe ref={frame} src={src} title={project.title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" onLoad={() => setTimeout(() => setLoaded(true), 700)} className="absolute inset-0 h-full w-full border-0 bg-black" />
-      <div aria-hidden data-cover={started ? "gone" : loaded ? "ready" : "loading"} className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${started ? "opacity-0" : ""}`}>
+      <iframe src={src} title={project.title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" onLoad={() => setTimeout(() => setReady(true), 700)} className="absolute inset-0 h-full w-full border-0 bg-black" />
+      <div aria-hidden data-cover={ready ? "gone" : "loading"} className={`absolute inset-0 transition-opacity duration-300 ${ready ? "pointer-events-none opacity-0" : ""}`}>
         {project.picture && <Image src={project.picture.src} alt="" fill loading="eager" sizes="94vw" className="object-cover" />}
-        <Clip project={project} hidden={started} />
+        <Clip project={project} hidden={ready} aloud={!needsMusic(project)} />
         <span className="absolute inset-0 grid place-items-center">
-          <span className="flex min-h-14 items-center gap-3 rounded-sm bg-white px-6 font-medium text-ink">{loaded ? <><Play size={18} fill="currentColor" strokeWidth={0} /> Play with sound</> : <><span className="waiting" /> Loading video</>}</span>
+          <span className="flex min-h-14 items-center gap-3 rounded-sm bg-white px-6 font-medium text-ink"><span className="waiting" /> Loading video</span>
         </span>
       </div>
     </>
@@ -98,7 +93,7 @@ function Player({ project }: { project: Work }) {
   if (!play) return null;
   if (play.kind === "embed" && play.src.startsWith("https://drive.google.com/")) return <DrivePlayer project={project} src={play.src} />;
   const look = `absolute inset-0 h-full w-full border-0 bg-black transition-opacity duration-300 ${shown ? "opacity-100" : "opacity-0"}`;
-  // The click that opened this is a request to watch, so the video starts right away. Nothing makes a sound before a click.
+  // The click that opened this is a request to watch, so the video starts right away.
   return (
     <>
       <Clip project={project} hidden={shown} />
@@ -122,6 +117,14 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null);
   const project = state?.items[state.index];
   const isOpen = state !== null;
+  const sound = useSound();
+  const music = Boolean(project && needsMusic(project)) && !closing;
+
+  useEffect(() => {
+    if (!music || !sound) return;
+    startMusic();
+    return stopMusic;
+  }, [music, sound]);
 
   const open = useCallback<Open>((items, index) => { setClosing(false); setState({ items, index, step: 0 }); }, []);
   const step = (by: number) => { if (!closing) setState((s) => s && { ...s, step: by, index: (s.index + by + s.items.length) % s.items.length }); };
@@ -182,7 +185,10 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
             <div aria-hidden className="viewer-bg" />
             <div className="viewer-bar flex h-16 shrink-0 items-center justify-between px-[3vw]">
               <span className="font-pixel text-sm text-muted">{state.items.length > 1 ? `${state.index + 1} / ${state.items.length}` : ""}</span>
+              <div className="flex items-center gap-2">
+                {project && needsMusic(project) && <button type="button" onClick={() => setSound(!sound)} aria-pressed={sound} className="flex min-h-11 items-center gap-2 rounded-sm px-2 text-sm text-[#c8c8c8] transition-colors hover:text-white">{sound ? <Volume2 size={18} /> : <VolumeX size={18} />} {sound ? "Music on" : "Music off"}</button>}
               <button type="button" onClick={close} className="-mr-2 flex min-h-11 items-center gap-2 rounded-sm px-2 text-sm text-[#c8c8c8] transition-colors hover:text-white">Close <X size={20} /></button>
+              </div>
             </div>
             <div className="grid min-h-0 flex-1 place-items-center" onClick={(e) => e.target === e.currentTarget && close()}>
               <div key={project.id} ref={frame} className={`viewer-frame ${state.step ? "is-step" : ""}`}

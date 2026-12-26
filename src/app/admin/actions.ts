@@ -43,10 +43,13 @@ function store(projects: Project[]) {
 }
 
 function makePreviews() {
-  fillPreviews(readData<Project[]>("projects"), (made, path) => change(() => {
+  fillPreviews(readData<Project[]>("projects"), (made, path, silent) => change(() => {
     const projects = readData<Project[]>("projects");
     // The project may have changed or gone while its clip was being made.
-    if (projects.some((p) => p.id === made.id && p.video === made.video)) store(projects.map((p) => (p.id === made.id ? { ...p, preview: path } : p)));
+    if (projects.some((p) => p.id === made.id && p.video === made.video)) {
+      store(projects.map((p) => (p.id === made.id ? { ...p, preview: path, silent: silent || undefined } : p)));
+      dropFiles([made.preview]);
+    }
     else dropFiles([path]);
   }));
 }
@@ -100,6 +103,7 @@ function save(id: string | null, input: ProjectInput): Result {
     thumbnail,
     video,
     preview: before?.video === video ? before?.preview : undefined,
+    silent: before?.video === video ? before?.silent : undefined,
     youtube,
     description: text(input.description, 1000) || undefined,
     client: text(input.client, 80) || undefined,

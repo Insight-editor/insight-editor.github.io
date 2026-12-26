@@ -144,7 +144,7 @@ export function ProjectForm({ project, category }: { project: Project | null; ca
             <div>
               <label className="label" htmlFor="youtube">Also on YouTube (optional)</label>
               <input id="youtube" type="url" className="field" placeholder="https://www.youtube.com/watch?v=" value={v.youtube} onChange={(e) => set({ youtube: e.target.value })} />
-              <p className="hint">Adds a button to watch it on YouTube.</p>
+              <p className="hint">Adds a button to watch it on YouTube. For a Google Drive video, visitors then watch this copy, because Drive stops playing a video for a while after many views.</p>
             </div>
           )}
         </div>
