@@ -73,7 +73,7 @@ export function Orders({ rows }: { rows: OrderRow[] }) {
 function OrderForm({ row, onBack, onDone }: { row: OrderRow | null; onBack?: () => void; onDone: (message: string) => void }) {
   const [v, setV] = useState<OrderInput>({
     ...EMPTY, id: row?.id ?? "", client: row?.client ?? "", showClient: row?.showClient ?? false, permission: row?.permission ?? false,
-    ...(row && { title: row.title, category: row.category, format: row.format ?? "short", description: row.description ?? "", duration: row.duration ?? "", date: row.date ?? "", featured: row.featured ?? false, source: row.video ?? "", thumbnail: row.thumbnail ?? "" }),
+    ...(row && { title: row.title, category: row.category, format: row.format ?? "short", description: row.description ?? "", duration: row.duration ?? "", date: row.date ?? "", featured: row.featured ?? false, source: row.video ?? "", thumbnail: row.thumbnail ?? "", music: row.music ?? "" }),
   });
   const [from, setFrom] = useState<"downloads" | "link" | "file">(row?.video?.startsWith("/") ? "file" : row?.video ? "link" : "downloads");
   const [frame, setFrame] = useState<File | null>(null);

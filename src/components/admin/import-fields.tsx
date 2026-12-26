@@ -6,12 +6,13 @@ import { inspectLink, type ImportInput } from "@/app/admin/actions";
 import type { LinkCheck } from "@/lib/links";
 import { driveFile, youtubeId } from "@/lib/media";
 import { CATEGORIES, categoryBySlug } from "@/lib/site";
+import { MusicField } from "./music-field";
 import { UploadField } from "./upload-field";
 
 /** Links that can be looked up. */
 export const KNOWN = /google\.com|youtube\.com|youtu\.be/;
 export const isGallery = (category: string) => categoryBySlug(category)?.layout === "gallery";
-export const EMPTY: ImportInput = { title: "", category: CATEGORIES[0].slug, format: "short", description: "", duration: "", date: "", featured: false, source: "", thumbnail: "", thumbnailUrl: "" };
+export const EMPTY: ImportInput = { title: "", category: CATEGORIES[0].slug, format: "short", description: "", duration: "", date: "", featured: false, source: "", thumbnail: "", thumbnailUrl: "", music: "" };
 
 /** "SMP_Trailer-final v2.mp4" to "SMP Trailer final v2" */
 const titleFromFile = (file: string) => file.replace(/\.[a-z0-9]{2,4}$/i, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
@@ -86,6 +87,7 @@ export function DetailFields({ value: v, set, savedThumbnail, frame, onBusy }: P
           {youtubeId(v.source) && !v.thumbnail && !v.thumbnailUrl && <p className="hint">If you leave this empty, the YouTube thumbnail is used.</p>}
         </div>
       )}
+      <MusicField value={v.music} category={v.category} onChange={(music) => set({ music })} />
       <label className="flex cursor-pointer items-start gap-3">
         <input type="checkbox" className="mt-1 size-4 accent-white" checked={v.featured} onChange={(e) => set({ featured: e.target.checked })} />
         <span><span className="block text-[0.9375rem] font-medium">Featured</span><span className="text-sm text-muted">Shown first in its section on the home page.</span></span>

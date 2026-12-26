@@ -1,7 +1,8 @@
 import "server-only";
 import { shrink } from "./convert";
+import type { Project } from "./types";
 
-export type NewJob = { path: string; title: string; category: string; format: "short" | "long"; published: boolean };
+export type NewJob = { path: string; title: string; category: string; format: "short" | "long"; published: boolean; music?: Project["music"] };
 export type Job = NewJob & { id: string; state: "waiting" | "working" | "done" | "failed"; part: number; error?: string; before?: number; after?: number; project?: string };
 type Finish = (job: Job, made: { video: string; thumbnail: string; seconds: number }) => Promise<string>;
 

@@ -6,7 +6,8 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import imageLoader from "@/lib/image-loader";
 import { driveFile, formatDate, playable, youtubeId } from "@/lib/media";
 import { asset, categoryBySlug } from "@/lib/site";
-import { needsMusic, playAloud, setSound, startMusic, stopMusic, useSound } from "@/lib/sound";
+import { musicOf } from "@/lib/music";
+import { playAloud, setSound, useMusic, useSound } from "@/lib/sound";
 import type { Work } from "@/lib/types";
 
 type Open = (items: Work[], index: number) => void;
@@ -78,7 +79,7 @@ function DrivePlayer({ project, src }: { project: Work; src: string }) {
       <iframe src={src} title={project.title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" onLoad={() => setTimeout(() => setReady(true), 700)} className="absolute inset-0 h-full w-full border-0 bg-black" />
       <div aria-hidden data-cover={ready ? "gone" : "loading"} className={`absolute inset-0 transition-opacity duration-300 ${ready ? "pointer-events-none opacity-0" : ""}`}>
         {project.picture && <Image src={project.picture.src} alt="" fill loading="eager" sizes="94vw" className="object-cover" />}
-        <Clip project={project} hidden={ready} aloud={!needsMusic(project)} />
+        <Clip project={project} hidden={ready} aloud={!project.silent} />
         <span className="absolute inset-0 grid place-items-center">
           <span className="flex min-h-14 items-center gap-3 rounded-sm bg-white px-6 font-medium text-ink"><span className="waiting" /> Loading video</span>
         </span>
@@ -118,13 +119,7 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
   const project = state?.items[state.index];
   const isOpen = state !== null;
   const sound = useSound();
-  const music = Boolean(project && needsMusic(project)) && !closing;
-
-  useEffect(() => {
-    if (!music || !sound) return;
-    startMusic();
-    return stopMusic;
-  }, [music, sound]);
+  useMusic(project, !closing);
 
   const open = useCallback<Open>((items, index) => { setClosing(false); setState({ items, index, step: 0 }); }, []);
   const step = (by: number) => { if (!closing) setState((s) => s && { ...s, step: by, index: (s.index + by + s.items.length) % s.items.length }); };
@@ -186,7 +181,7 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
             <div className="viewer-bar flex h-16 shrink-0 items-center justify-between px-[3vw]">
               <span className="font-pixel text-sm text-muted">{state.items.length > 1 ? `${state.index + 1} / ${state.items.length}` : ""}</span>
               <div className="flex items-center gap-2">
-                {project && needsMusic(project) && <button type="button" onClick={() => setSound(!sound)} aria-pressed={sound} className="flex min-h-11 items-center gap-2 rounded-sm px-2 text-sm text-[#c8c8c8] transition-colors hover:text-white">{sound ? <Volume2 size={18} /> : <VolumeX size={18} />} {sound ? "Music on" : "Music off"}</button>}
+                {project && musicOf(project) && <button type="button" onClick={() => setSound(!sound)} aria-pressed={sound} className="flex min-h-11 items-center gap-2 rounded-sm px-2 text-sm text-[#c8c8c8] transition-colors hover:text-white">{sound ? <Volume2 size={18} /> : <VolumeX size={18} />} {sound ? "Music on" : "Music off"}</button>}
               <button type="button" onClick={close} className="-mr-2 flex min-h-11 items-center gap-2 rounded-sm px-2 text-sm text-[#c8c8c8] transition-colors hover:text-white">Close <X size={20} /></button>
               </div>
             </div>

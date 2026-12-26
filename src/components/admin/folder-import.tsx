@@ -7,6 +7,7 @@ import { dismissImport, importProgress, importVideos, openFolder, peekVideo, typ
 import type { Folder } from "@/lib/convert";
 import type { NewJob } from "@/lib/jobs";
 import { formatDuration } from "@/lib/media";
+import { THEMES } from "@/lib/music";
 import { CATEGORIES, categoryBySlug } from "@/lib/site";
 import { titleFrom } from "./import-fields";
 
@@ -163,9 +164,10 @@ function Row({ video, choice, onToggle, onEdit }: { video: Video; choice?: Choic
       {choice && (
         <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:pl-8">
           <input aria-label={`Title of ${video.name}`} className="field" maxLength={120} value={choice.title} onChange={(e) => onEdit({ title: e.target.value })} />
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3 sm:flex-nowrap">
             <select aria-label={`Category of ${video.name}`} className="field" value={choice.category} onChange={(e) => onEdit({ category: e.target.value })}>{VIDEO_CATEGORIES.map((c) => <option key={c.slug} value={c.slug}>{c.short}</option>)}</select>
             {categoryBySlug(choice.category)?.layout === "trailer" && <select aria-label={`Trailer length of ${video.name}`} className="field" value={choice.format} onChange={(e) => onEdit({ format: e.target.value as "short" | "long" })}><option value="short">Short-Form</option><option value="long">Long-Form</option></select>}
+            <select aria-label={`Music of ${video.name}`} className="field" value={choice.music ?? ""} onChange={(e) => onEdit({ music: (e.target.value || undefined) as Choice["music"] })}><option value="">Music: automatic</option><option value="none">No music</option>{THEMES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
           </div>
         </div>
       )}

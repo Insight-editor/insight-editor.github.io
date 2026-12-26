@@ -1,5 +1,6 @@
-import { useSyncExternalStore } from "react";
-import { asset, categoryBySlug } from "./site";
+import { useEffect, useSyncExternalStore } from "react";
+import { musicFile, musicOf, type Theme } from "./music";
+import { asset } from "./site";
 import type { Project } from "./types";
 
 /**
@@ -33,42 +34,53 @@ function subscribe(f: () => void) {
 }
 export const useSound = () => useSyncExternalStore(subscribe, soundOn, () => false);
 
-/** Cinematics without any sound of their own get soft music. */
-export const needsMusic = (p: Project) => Boolean(p.silent) && categoryBySlug(p.category)?.layout === "cinematic";
+type Track = { el: HTMLAudioElement; wanted: boolean; fading?: ReturnType<typeof setInterval> };
+const tracks = new Map<Theme, Track>();
 
-let track: HTMLAudioElement | undefined;
-let fading: ReturnType<typeof setInterval> | undefined;
-let wanted = false;
-
-/** One player for the whole site, so the music carries on from the card into the pop-up. */
-export function loadMusic() {
-  if (track) return track;
-  track = new Audio(asset("/audio/ambient.m4a"));
-  track.preload = "auto";
-  track.loop = true;
-  track.volume = 0;
+/** One player per theme for the whole site, so the music carries on from the card into the pop-up. */
+export function loadMusic(theme: Theme) {
+  let t = tracks.get(theme);
+  if (t) return t;
+  const el = new Audio(asset(musicFile(theme)));
+  el.preload = "auto";
+  el.loop = true;
+  el.volume = 0;
+  tracks.set(theme, t = { el, wanted: false });
   // Nobody wants music from a tab they can't see.
-  document.addEventListener("visibilitychange", () => { if (document.hidden) track!.pause(); else if (wanted) track!.play().catch(() => {}); });
-  return track;
+  const track = t;
+  document.addEventListener("visibilitychange", () => { if (document.hidden) el.pause(); else if (track.wanted) el.play().catch(() => {}); });
+  return t;
 }
-function fade(to: number, ms: number, then?: () => void) {
-  const el = loadMusic(), from = el.volume, start = performance.now();
-  clearInterval(fading);
-  fading = setInterval(() => {
+function fade(t: Track, to: number, ms: number, then?: () => void) {
+  const from = t.el.volume, start = performance.now();
+  clearInterval(t.fading);
+  t.fading = setInterval(() => {
     const part = Math.min(1, (performance.now() - start) / ms);
-    el.volume = from + (to - from) * part;
-    if (part === 1) { clearInterval(fading); then?.(); }
+    t.el.volume = from + (to - from) * part;
+    if (part === 1) { clearInterval(t.fading); then?.(); }
   }, 30);
 }
-export function startMusic() {
-  if (!soundOn()) return;
-  wanted = true;
-  loadMusic().play().then(() => { if (wanted) fade(0.8, 700); }, () => {});
+export function startMusic(theme: Theme, level: number) {
+  const t = loadMusic(theme);
+  t.wanted = true;
+  t.el.play().then(() => { if (t.wanted) fade(t, level, 700); }, () => {});
 }
-export function stopMusic() {
-  if (!wanted) return;
-  wanted = false;
-  fade(0, 350, () => track?.pause());
+export function stopMusic(theme: Theme) {
+  const t = tracks.get(theme);
+  if (!t?.wanted) return;
+  t.wanted = false;
+  fade(t, 0, 350, () => t.el.pause());
+}
+
+/** Plays a project's music while "on" is true and the visitor wants sound. */
+export function useMusic(project: Project | undefined, on: boolean) {
+  const sound = useSound();
+  const { theme, level } = (project && musicOf(project)) ?? {};
+  useEffect(() => {
+    if (!theme || !on || !sound) return;
+    startMusic(theme, level!);
+    return () => stopMusic(theme);
+  }, [theme, level, on, sound]);
 }
 
 /** Starts a video with sound if the visitor and the browser allow it, and without it otherwise. */

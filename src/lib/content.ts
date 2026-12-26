@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DURATION, playable, youtubeId } from "./media.ts";
+import { isTheme, THEMES } from "./music.ts";
 import type { Category, Picture, Project, SiteDetails } from "./types.ts";
 
 const root = process.cwd();
@@ -65,6 +66,7 @@ export function findProblems(projects: Project[], categories: Category[], site: 
     if (p.video && !playable(p.video)) say(`"video" must be /videos/name.mp4 or a YouTube, Vimeo, Streamable, Google Drive or .mp4 link.`);
     else if (p.video?.startsWith("/") && !existsExactly(p.video)) say(`public${p.video} doesn't exist. Check the spelling, including capital letters.`);
     if (p.preview && !existsExactly(p.preview)) say(`public${p.preview} doesn't exist. Remove "preview" and the admin makes a new one.`);
+    if (p.music && p.music !== "none" && !isTheme(p.music)) say(`"music" must be "none" or one of: ${THEMES.map((t) => t.id).join(", ")}.`);
     if (p.youtube && !youtubeId(p.youtube)) say(`"youtube" isn't a YouTube video link.`);
     if (p.published === false || !category) return;
     if (category.layout === "gallery") {

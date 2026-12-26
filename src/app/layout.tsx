@@ -21,7 +21,8 @@ export const viewport: Viewport = { themeColor: "#050505" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${GeistSans.variable} ${pixel.variable}`}>
-      <body>{children}</body>
+      {/* Browser extensions add their own attributes to the body before React starts; that isn't an error of the site. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

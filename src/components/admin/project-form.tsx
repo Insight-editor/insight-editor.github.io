@@ -8,6 +8,7 @@ import { saveProject, type ProjectInput } from "@/app/admin/actions";
 import { formatDuration, playable, youtubeId } from "@/lib/media";
 import { CATEGORIES, categoryBySlug } from "@/lib/site";
 import type { Project } from "@/lib/types";
+import { MusicField, type MusicChoice } from "./music-field";
 import { UploadField } from "./upload-field";
 import { frameOf, secondsOf } from "./video";
 
@@ -26,6 +27,7 @@ export function ProjectForm({ project, category }: { project: Project | null; ca
     duration: project?.duration ?? "",
     date: project?.date ?? "",
     featured: project?.featured ?? false,
+    music: (project?.music ?? "") as MusicChoice,
     published: project ? project.published !== false : false,
   });
   const [file, setFile] = useState(isFile ? project!.video! : "");
@@ -56,7 +58,7 @@ export function ProjectForm({ project, category }: { project: Project | null; ca
     setError("");
     setSaved("");
     start(async () => {
-      const input: ProjectInput = { ...v, published, video: source === "file" ? file : link };
+      const input: ProjectInput = { ...v, music: v.music || undefined, published, video: source === "file" ? file : link };
       const res = await saveProject(project?.id ?? null, input).catch(() => ({ ok: false as const, error: "Couldn’t save. Check that npm run dev is still running." }));
       if (!res.ok) return setError(res.error);
       if (!project) return router.push(`/admin/projects/?category=${v.category}`);
@@ -105,6 +107,7 @@ export function ProjectForm({ project, category }: { project: Project | null; ca
             <div><label className="label" htmlFor="date">Date (optional)</label><input id="date" type="date" className="field" value={v.date} onChange={(e) => set({ date: e.target.value })} /></div>
             {!isImage && <div><label className="label" htmlFor="duration">Duration (optional)</label><input id="duration" className="field" placeholder="12:30" value={v.duration} onChange={(e) => set({ duration: e.target.value })} /></div>}
           </div>
+          <MusicField value={v.music} category={v.category} onChange={(music) => set({ music })} />
           <label className="flex cursor-pointer items-start gap-3">
             <input type="checkbox" id="featured" className="mt-1 size-4 accent-white" checked={v.featured} onChange={(e) => set({ featured: e.target.checked })} />
             <span><span className="block text-[0.9375rem] font-medium">Featured</span><span className="text-sm text-muted">Shown first in its section on the home page.</span></span>

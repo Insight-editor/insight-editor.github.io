@@ -6,7 +6,8 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { preconnect } from "react-dom";
 import { driveFile, driveUrl, playable, youtubeId } from "@/lib/media";
 import { asset } from "@/lib/site";
-import { loadMusic, needsMusic, playAloud, setSound, startMusic, stopMusic, useSound } from "@/lib/sound";
+import { musicOf } from "@/lib/music";
+import { loadMusic, playAloud, setSound, useMusic, useSound } from "@/lib/sound";
 import type { Work } from "@/lib/types";
 
 /** Id of the project whose picture is in view when the page opens; it skips lazy loading. */
@@ -50,13 +51,14 @@ export function Poster({ project, sizes, className = "", natural = false }: { pr
   const kind = preview?.kind;
   const drive = driveFile(project.video);
   const slow = drive && !youtubeId(project.youtube) && driveUrl(drive, "preview");
-  const music = needsMusic(project);
+  const theme = musicOf(project)?.theme;
+  const silent = Boolean(project.silent);
   const sound = useSound();
   // The first click on the page itself allows sound, so the speaker acts on what it showed before the click.
   const shown = useRef(false);
 
   useEffect(() => {
-    if (!kind || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if ((!kind && !theme) || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const el = box.current!;
     const card = el.closest<HTMLElement>(".card") ?? el;
     let timer: ReturnType<typeof setTimeout>, warming: ReturnType<typeof setTimeout>;
@@ -78,26 +80,22 @@ export function Poster({ project, sizes, className = "", natural = false }: { pr
       card.removeEventListener("pointerleave", leave);
       card.removeEventListener("click", click);
     };
-  }, [kind, slow]);
+  }, [kind, slow, theme]);
 
   useEffect(() => {
     const el = video.current;
     if (!el) return;
     if (hover) {
       el.currentTime = 0;
-      if (music) el.play().catch(() => {});
+      if (silent) el.play().catch(() => {});
       else playAloud(el);
     } else el.pause();
-  }, [hover, near, music]);
+  }, [hover, near, silent]);
 
-  useEffect(() => {
-    if (!music || !hover || !sound) return;
-    startMusic();
-    return stopMusic;
-  }, [music, hover, sound]);
+  useMusic(project, hover);
   // The speaker works at once, without starting the clip again.
-  useEffect(() => { if (hover && !music && video.current && !video.current.paused) video.current.muted = !sound; }, [hover, music, sound]);
-  useEffect(() => { if (music && near) loadMusic(); }, [music, near]);
+  useEffect(() => { if (hover && !silent && video.current && !video.current.paused) video.current.muted = !sound; }, [hover, silent, sound]);
+  useEffect(() => { if (theme && near) loadMusic(theme); }, [theme, near]);
 
   // YouTube reports when the picture really moves; until then the poster stays on top. It starts silent, which is always
   // allowed, and gets its sound once it plays.

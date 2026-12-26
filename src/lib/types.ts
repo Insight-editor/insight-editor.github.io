@@ -1,3 +1,5 @@
+import type { Theme } from "./music";
+
 export type Layout = "cinematic" | "episode" | "gallery" | "trailer" | "vertical";
 
 export type Category = {
@@ -28,6 +30,8 @@ export type Project = {
   preview?: string;
   /** The video has no sound, so in Cinematics soft music plays with it. The admin finds this out. */
   silent?: boolean;
+  /** Background music, or "none". Left out, only cinematics without sound get some. */
+  music?: Theme | "none";
   /** Adds a "Watch on YouTube" button when the video itself is hosted elsewhere. */
   youtube?: string;
   description?: string;
@@ -59,6 +63,7 @@ export type Order = {
   duration?: string;
   date?: string;
   featured?: boolean;
+  music?: Theme | "none";
   /** The project on the website that was made from this order. */
   project?: string;
   added: string;
