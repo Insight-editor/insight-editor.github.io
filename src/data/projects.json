@@ -1,5 +1,43 @@
 [
   {
+    "id": "final-silent-smp-application-for-client",
+    "title": "final silent smp application for client",
+    "category": "trailers",
+    "format": "long",
+    "thumbnail": "/images/final-silent-smp-application-for-client-poster.jpg",
+    "video": "/videos/final-silent-smp-application-for-client.mp4",
+    "duration": "1:09",
+    "featured": false,
+    "published": true,
+    "order": 1,
+    "preview": "/videos/final-silent-smp-application-for-client-clip-1e3a9d.mp4"
+  },
+  {
+    "id": "final-nightfall-smp-trailer",
+    "title": "final nightfall smp trailer",
+    "category": "trailers",
+    "format": "short",
+    "thumbnail": "/images/final-nightfall-smp-trailer-poster.jpg",
+    "video": "/videos/final-nightfall-smp-trailer.mp4",
+    "preview": "/videos/final-nightfall-smp-trailer-clip-a293fb.mp4",
+    "duration": "2:15",
+    "featured": false,
+    "published": true,
+    "order": 2
+  },
+  {
+    "id": "final-arcade-mc-trailer",
+    "title": "final arcade mc trailer",
+    "category": "trailers",
+    "format": "long",
+    "thumbnail": "/images/final-arcade-mc-trailer.jpg",
+    "video": "https://drive.google.com/file/d/1FW_ptGXKiGqQ8RwWObrIE4ls3sx35tF-/view",
+    "music": "chill",
+    "featured": false,
+    "published": true,
+    "order": 3
+  },
+  {
     "id": "dragon-video-for-client",
     "title": "dragon video for client",
     "category": "short-form",
@@ -50,43 +88,6 @@
     "published": true,
     "order": 4,
     "preview": "/videos/event-short-with-music-clip-28952a.mp4"
-  },
-  {
-    "id": "final-silent-smp-application-for-client",
-    "title": "final silent smp application for client",
-    "category": "trailers",
-    "format": "long",
-    "thumbnail": "/images/final-silent-smp-application-for-client-poster.jpg",
-    "video": "/videos/final-silent-smp-application-for-client.mp4",
-    "duration": "1:09",
-    "featured": false,
-    "published": true,
-    "order": 1,
-    "preview": "/videos/final-silent-smp-application-for-client-clip-1e3a9d.mp4"
-  },
-  {
-    "id": "final-nightfall-smp-trailer",
-    "title": "final nightfall smp trailer",
-    "category": "trailers",
-    "format": "short",
-    "thumbnail": "/images/final-nightfall-smp-trailer-poster.jpg",
-    "video": "/videos/final-nightfall-smp-trailer.mp4",
-    "preview": "/videos/final-nightfall-smp-trailer-clip-a293fb.mp4",
-    "duration": "2:15",
-    "featured": false,
-    "published": true,
-    "order": 2
-  },
-  {
-    "id": "final-arcade-mc-trailer",
-    "title": "final arcade mc trailer",
-    "category": "trailers",
-    "format": "long",
-    "thumbnail": "/images/final-arcade-mc-trailer.jpg",
-    "video": "https://drive.google.com/file/d/1FW_ptGXKiGqQ8RwWObrIE4ls3sx35tF-/view",
-    "featured": false,
-    "published": true,
-    "order": 3
   },
   {
     "id": "the-empty-city-cinematics",
