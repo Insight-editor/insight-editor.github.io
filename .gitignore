@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.generated
+public/optimized
+.env
+.env.*
+next-env.d.ts
+*.tsbuildinfo
+*.tmp
+# Fiverr order numbers and client names. Never push this.
+.private

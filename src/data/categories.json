@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "cinematics",
+    "name": "Minecraft Cinematics",
+    "short": "Cinematics",
+    "nav": "Cinematics",
+    "layout": "cinematic",
+    "still": "/stills/cinematics.jpg",
+    "intro": "Cinematic shots in any world or server. Any angle, any resolution, and the shader that suits it: BSL, SEUS, Complementary or your own pick.",
+    "empty": "Cinematics are being added.",
+    "homeLimit": 5,
+    "types": ["World showcase", "Build showcase", "SMP intro", "Shader showcase"]
+  },
+  {
+    "slug": "long-form",
+    "name": "Minecraft Long-Form Videos",
+    "short": "Long-form videos",
+    "nav": "Long-Form",
+    "layout": "episode",
+    "still": "/stills/long-form.jpg",
+    "intro": "Complete videos, edited from first cut to final export. SMP episodes, build showcases, survival and challenges, with clean cuts, effects and pacing.",
+    "empty": "Full-length videos are being added.",
+    "homeLimit": 4,
+    "types": ["SMP episode", "Cinematic storytelling", "Survival", "Challenge", "Build showcase"]
+  },
+  {
+    "slug": "thumbnails",
+    "name": "Minecraft Thumbnails",
+    "short": "Thumbnails",
+    "nav": "Thumbnails",
+    "layout": "gallery",
+    "still": "/stills/thumbnails.jpg",
+    "intro": "Full HD thumbnails in any style. SMP, clickbait, challenge, or a custom look built for your channel.",
+    "empty": "Thumbnails are being added.",
+    "homeLimit": 6,
+    "types": ["SMP", "Clickbait", "Challenge", "Custom"]
+  },
+  {
+    "slug": "trailers",
+    "name": "Minecraft Server Trailers",
+    "short": "Server trailers",
+    "nav": "Server Trailers",
+    "layout": "trailer",
+    "still": "/stills/trailers.jpg",
+    "intro": "Promotional films for servers and SMPs. Short cuts that catch players in the feed, and longer trailers that show them the whole world.",
+    "empty": "Server trailers are being added.",
+    "homeLimit": 6,
+    "types": ["SMP trailer", "Server advertisement", "Season launch"]
+  },
+  {
+    "slug": "short-form",
+    "name": "Minecraft Short-Form Videos",
+    "short": "Short-form videos",
+    "nav": "Short-Form",
+    "layout": "vertical",
+    "still": "/stills/short-form.jpg",
+    "intro": "Vertical Minecraft edits for YouTube Shorts, TikTok and Reels, with clean cuts, effects and fast pacing.",
+    "empty": "Short-form videos are being added.",
+    "homeLimit": 4,
+    "types": ["YouTube Short", "TikTok", "Reel", "Clip"]
+  }
+]
