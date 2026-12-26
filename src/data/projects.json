@@ -19,19 +19,19 @@
     "order": 1
   },
   {
-    "id": "strongest",
-    "title": "Strongest",
+    "id": "ultimate-powers-series",
+    "title": "Ultimate Powers Series",
     "category": "thumbnails",
-    "thumbnail": "/images/strongest.png",
+    "thumbnail": "/images/ultimate-powers-series.jpg",
     "featured": false,
     "published": true,
     "order": 1
   },
   {
-    "id": "ultimate-powers-series",
-    "title": "Ultimate Powers Series",
+    "id": "strongest",
+    "title": "Strongest",
     "category": "thumbnails",
-    "thumbnail": "/images/ultimate-powers-series.jpg",
+    "thumbnail": "/images/strongest.png",
     "featured": false,
     "published": true,
     "order": 2
