@@ -6,11 +6,12 @@
     "format": "long",
     "thumbnail": "/images/final-silent-smp-application-for-client-poster.jpg",
     "video": "/videos/final-silent-smp-application-for-client.mp4",
+    "preview": "/videos/final-silent-smp-application-for-client-clip-1e3a9d.mp4",
+    "music": "none",
     "duration": "1:09",
     "featured": false,
     "published": true,
-    "order": 1,
-    "preview": "/videos/final-silent-smp-application-for-client-clip-1e3a9d.mp4"
+    "order": 1
   },
   {
     "id": "final-nightfall-smp-trailer",
