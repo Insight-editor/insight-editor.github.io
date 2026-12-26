@@ -1,12 +1,21 @@
 [
   {
+    "id": "the-battle",
+    "title": "The Battle",
+    "category": "thumbnails",
+    "thumbnail": "/images/nice-thu4141mb.jpg",
+    "featured": false,
+    "published": true,
+    "order": 1
+  },
+  {
     "id": "the-king-s-war",
     "title": "The King's War",
     "category": "thumbnails",
     "thumbnail": "/images/vzzz.jpg",
     "featured": false,
     "published": true,
-    "order": 1
+    "order": 2
   },
   {
     "id": "they-lied",
@@ -15,7 +24,7 @@
     "thumbnail": "/images/zbzbb.jpg",
     "featured": false,
     "published": true,
-    "order": 2
+    "order": 3
   },
   {
     "id": "ultimate-powers-series",
@@ -24,7 +33,7 @@
     "thumbnail": "/images/ultimate-powers-series.jpg",
     "featured": false,
     "published": true,
-    "order": 3
+    "order": 4
   },
   {
     "id": "strongest",
@@ -33,7 +42,7 @@
     "thumbnail": "/images/strongest.png",
     "featured": false,
     "published": true,
-    "order": 4
+    "order": 5
   },
   {
     "id": "oblivion-smp",
@@ -42,7 +51,7 @@
     "thumbnail": "/images/oblivion-smp.jpg",
     "featured": false,
     "published": true,
-    "order": 5
+    "order": 6
   },
   {
     "id": "god-armor",
@@ -51,7 +60,7 @@
     "thumbnail": "/images/god-armor.jpg",
     "featured": false,
     "published": true,
-    "order": 6
+    "order": 7
   },
   {
     "id": "illegal-chicken",
@@ -60,7 +69,7 @@
     "thumbnail": "/images/illegal-chicken.jpg",
     "featured": false,
     "published": true,
-    "order": 7
+    "order": 8
   },
   {
     "id": "ruined",
@@ -69,7 +78,7 @@
     "thumbnail": "/images/ruined.jpg",
     "featured": false,
     "published": true,
-    "order": 8
+    "order": 9
   },
   {
     "id": "sharpness-x-sword",
@@ -78,7 +87,7 @@
     "thumbnail": "/images/sharpness-x-sword.jpg",
     "featured": false,
     "published": true,
-    "order": 9
+    "order": 10
   },
   {
     "id": "final-silent-smp-application-for-client",
