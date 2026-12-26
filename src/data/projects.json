@@ -1,5 +1,31 @@
 [
   {
+    "id": "dragon-video-for-client",
+    "title": "dragon video for client",
+    "category": "short-form",
+    "thumbnail": "/images/dragon-video-for-client-poster.jpg",
+    "video": "/videos/dragon-video-for-client.mp4",
+    "preview": "/videos/dragon-video-for-client-clip-cee2da.mp4",
+    "silent": true,
+    "duration": "1:46",
+    "featured": false,
+    "published": true,
+    "order": 1
+  },
+  {
+    "id": "pokemon-short-for-client",
+    "title": "pokemon short for client",
+    "category": "short-form",
+    "thumbnail": "/images/pokemon-short-for-client-poster.jpg",
+    "video": "/videos/pokemon-short-for-client.mp4",
+    "duration": "2:18",
+    "featured": false,
+    "published": true,
+    "order": 2,
+    "preview": "/videos/pokemon-short-for-client-clip-56a4ba.mp4",
+    "silent": true
+  },
+  {
     "id": "final-build-edited-short",
     "title": "final build edited short",
     "category": "short-form",
@@ -8,7 +34,7 @@
     "duration": "1:10",
     "featured": false,
     "published": true,
-    "order": 1,
+    "order": 3,
     "preview": "/videos/final-build-edited-short-clip-037eb6.mp4"
   },
   {
@@ -20,21 +46,8 @@
     "duration": "0:31",
     "featured": false,
     "published": true,
-    "order": 2,
+    "order": 4,
     "preview": "/videos/event-short-with-music-clip-28952a.mp4"
-  },
-  {
-    "id": "dragon-video-for-client",
-    "title": "dragon video for client",
-    "category": "short-form",
-    "thumbnail": "/images/dragon-video-for-client-poster.jpg",
-    "video": "/videos/dragon-video-for-client.mp4",
-    "preview": "/videos/dragon-video-for-client-clip-cee2da.mp4",
-    "silent": true,
-    "duration": "1:46",
-    "featured": false,
-    "published": true,
-    "order": 3
   },
   {
     "id": "final-silent-smp-application-for-client",
