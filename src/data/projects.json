@@ -1,16 +1,40 @@
 [
   {
+    "id": "final-build-edited-short",
+    "title": "final build edited short",
+    "category": "short-form",
+    "thumbnail": "/images/final-build-edited-short-poster.jpg",
+    "video": "/videos/final-build-edited-short.mp4",
+    "duration": "1:10",
+    "featured": false,
+    "published": true,
+    "order": 1,
+    "preview": "/videos/final-build-edited-short-clip-037eb6.mp4"
+  },
+  {
+    "id": "event-short-with-music",
+    "title": "event short with music",
+    "category": "short-form",
+    "thumbnail": "/images/event-short-with-music-poster.jpg",
+    "video": "/videos/event-short-with-music.mp4",
+    "duration": "0:31",
+    "featured": false,
+    "published": true,
+    "order": 2,
+    "preview": "/videos/event-short-with-music-clip-28952a.mp4"
+  },
+  {
     "id": "dragon-video-for-client",
     "title": "dragon video for client",
     "category": "short-form",
     "thumbnail": "/images/dragon-video-for-client-poster.jpg",
     "video": "/videos/dragon-video-for-client.mp4",
+    "preview": "/videos/dragon-video-for-client-clip-cee2da.mp4",
+    "silent": true,
     "duration": "1:46",
     "featured": false,
     "published": true,
-    "order": 1,
-    "preview": "/videos/dragon-video-for-client-clip-cee2da.mp4",
-    "silent": true
+    "order": 3
   },
   {
     "id": "final-silent-smp-application-for-client",
