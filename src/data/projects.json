@@ -1,5 +1,29 @@
 [
   {
+    "id": "final-nightfall-smp-trailer",
+    "title": "final nightfall smp trailer",
+    "category": "cinematics",
+    "thumbnail": "/images/final-nightfall-smp-trailer-poster.jpg",
+    "video": "/videos/final-nightfall-smp-trailer.mp4",
+    "duration": "2:15",
+    "featured": false,
+    "published": true,
+    "order": 1,
+    "preview": "/videos/final-nightfall-smp-trailer-clip-a293fb.mp4"
+  },
+  {
+    "id": "the-empty-city-cinematics",
+    "title": "The Empty City Cinematics",
+    "category": "cinematics",
+    "thumbnail": "/images/the-empty-city-cinematics.jpg",
+    "video": "https://drive.google.com/file/d/19TYg_jtlAPdgvueRkNLlUSJUuzHT-YwY/view",
+    "featured": false,
+    "published": true,
+    "order": 2,
+    "preview": "/videos/the-empty-city-cinematics-preview-8a1e8d.mp4",
+    "silent": true
+  },
+  {
     "id": "final-arcade-mc-trailer",
     "title": "final arcade mc trailer",
     "category": "trailers",
@@ -185,17 +209,5 @@
     "featured": false,
     "published": true,
     "order": 15
-  },
-  {
-    "id": "the-empty-city-cinematics",
-    "title": "The Empty City Cinematics",
-    "category": "cinematics",
-    "thumbnail": "/images/the-empty-city-cinematics.jpg",
-    "video": "https://drive.google.com/file/d/19TYg_jtlAPdgvueRkNLlUSJUuzHT-YwY/view",
-    "featured": false,
-    "published": true,
-    "order": 1,
-    "preview": "/videos/the-empty-city-cinematics-preview-8a1e8d.mp4",
-    "silent": true
   }
 ]
