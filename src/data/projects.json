@@ -7,6 +7,7 @@
     "video": "/videos/dragon-video-for-client.mp4",
     "preview": "/videos/dragon-video-for-client-clip-cee2da.mp4",
     "silent": true,
+    "music": "adventure",
     "duration": "1:46",
     "featured": false,
     "published": true,
