@@ -109,7 +109,7 @@
     "featured": false,
     "published": true,
     "order": 1,
-    "preview": "/videos/final-silent-smp-application-for-client-preview-1e3a9d.mp4"
+    "preview": "/videos/final-silent-smp-application-for-client-clip-1e3a9d.mp4"
   },
   {
     "id": "this-youtuber-called-me-bad-at-minecraft-so-i-prov",
@@ -138,6 +138,7 @@
     "featured": false,
     "published": true,
     "order": 1,
-    "preview": "/videos/the-empty-city-cinematics-preview-8a1e8d.mp4"
+    "preview": "/videos/the-empty-city-cinematics-preview-8a1e8d.mp4",
+    "silent": true
   }
 ]
