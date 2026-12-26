@@ -88,6 +88,28 @@ export async function peek(path: string): Promise<{ seconds: number; still: stri
   return { seconds, still: `data:image/jpeg;base64,${still.toString("base64")}` };
 }
 
+/** Four short scenes from across the video, silent and small, so a visitor sees what it's like within a moment. */
+export async function clip(source: string, path: string) {
+  const signal = AbortSignal.timeout(5 * 60_000);
+  const { seconds } = await probe(source);
+  const part = 2.2;
+  const starts = seconds < 12 ? [0] : [0.12, 0.34, 0.56, 0.78].map((x) => x * seconds);
+  const length = seconds < 12 ? Math.min(8, seconds) : part;
+  const temp = `${publicFile(path)}.${crypto.randomUUID()}.tmp`;
+  mkdirSync(publicFile("/videos"), { recursive: true });
+  const shape = "scale='if(gt(iw,ih),trunc(min(1280,iw)/2)*2,-2)':'if(gt(iw,ih),-2,trunc(min(1080,ih)/2)*2)',fps=30,setsar=1,format=yuv420p";
+  const graph = `${starts.map((_, i) => `[${i}:v:0]${shape}[v${i}]`).join(";")};${starts.map((_, i) => `[v${i}]`).join("")}concat=n=${starts.length}:v=1[v]`;
+  try {
+    // From Google Drive, only these seconds are read, not the whole file.
+    await run("ffmpeg", ["-v", "error", "-y", ...starts.flatMap((at) => ["-ss", at.toFixed(2), "-t", String(length), "-i", source]), "-filter_complex", graph, "-map", "[v]", "-an", "-map_metadata", "-1",
+      "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-maxrate", "2200k", "-bufsize", "4400k", "-g", "60", "-movflags", "+faststart", "-f", "mp4", temp], signal);
+    renameSync(temp, publicFile(path));
+  } catch (e) {
+    rmSync(temp, { force: true });
+    throw e;
+  }
+}
+
 export function videosSize() {
   const dir = publicFile("/videos");
   return existsSync(dir) ? readdirSync(dir).reduce((sum, f) => sum + statSync(join(dir, f)).size, 0) : 0;

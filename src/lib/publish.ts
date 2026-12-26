@@ -66,7 +66,7 @@ async function stage() {
   await git("update-index", "--add", "--cacheinfo", `100644,${list},src/data/projects.json`);
   await git("add", "--", "src/data/site.json", "src/data/categories.json");
 
-  const wanted = new Set([site.avatar, site.hero_video, ...published.flatMap((p) => [p.thumbnail, p.video])].filter((f): f is string => Boolean(f?.startsWith("/")) && existsSync(publicFile(f!))).map((f) => `public${f}`));
+  const wanted = new Set([site.avatar, site.hero_video, ...published.flatMap((p) => [p.thumbnail, p.video, p.preview])].filter((f): f is string => Boolean(f?.startsWith("/")) && existsSync(publicFile(f!))).map((f) => `public${f}`));
   const there = (await git("ls-files", "-z", "--", "public/images", "public/videos")).split("\0").filter((f) => f && !f.endsWith(".gitkeep"));
   const gone = there.filter((f) => !wanted.has(f));
   if (gone.length) await git("rm", "--cached", "--quiet", "--force", "--", ...gone);

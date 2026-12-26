@@ -10,7 +10,7 @@ const out = join(process.cwd(), "out");
 for (const dir of ["images", "stills"]) rmSync(join(out, dir), { recursive: true, force: true });
 
 // Videos of drafts, or of nothing at all, stay off the website.
-const used = new Set([readData<SiteDetails>("site").hero_video, ...readData<Project[]>("projects").filter((p) => p.published !== false).map((p) => p.video)]);
+const used = new Set([readData<SiteDetails>("site").hero_video, ...readData<Project[]>("projects").filter((p) => p.published !== false).flatMap((p) => [p.video, p.preview])]);
 const videos = join(out, "videos");
 if (existsSync(videos)) for (const f of readdirSync(videos)) if (!used.has(`/videos/${f}`)) rmSync(join(videos, f), { recursive: true });
 

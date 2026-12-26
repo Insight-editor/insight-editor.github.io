@@ -64,6 +64,7 @@ export function findProblems(projects: Project[], categories: Category[], site: 
     else if (p.thumbnail && !existsExactly(p.thumbnail)) say(`public${p.thumbnail} doesn't exist. Check the spelling, including capital letters.`);
     if (p.video && !playable(p.video)) say(`"video" must be /videos/name.mp4 or a YouTube, Vimeo, Streamable, Google Drive or .mp4 link.`);
     else if (p.video?.startsWith("/") && !existsExactly(p.video)) say(`public${p.video} doesn't exist. Check the spelling, including capital letters.`);
+    if (p.preview && !existsExactly(p.preview)) say(`public${p.preview} doesn't exist. Remove "preview" and the admin makes a new one.`);
     if (p.youtube && !youtubeId(p.youtube)) say(`"youtube" isn't a YouTube video link.`);
     if (p.published === false || !category) return;
     if (category.layout === "gallery") {

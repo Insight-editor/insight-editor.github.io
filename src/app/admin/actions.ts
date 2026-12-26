@@ -10,6 +10,7 @@ import { addJobs, readJobs, removeJob, type Job, type NewJob } from "@/lib/jobs"
 import { requireLocal } from "@/lib/local-only";
 import { DURATION, driveFile, driveUrl, formatDuration, playable, youtubeId, youtubeUrl } from "@/lib/media";
 import { readOrders, writeOrders } from "@/lib/orders";
+import { fillPreviews, retryPreview } from "@/lib/previews";
 import { publishNow, publishSoon, publishState, type PublishState } from "@/lib/publish";
 import { categoryBySlug } from "@/lib/site";
 import type { Order, Project, SiteDetails } from "@/lib/types";
@@ -38,12 +39,22 @@ function store(projects: Project[]) {
   const sorted = groups.flatMap((g) => projects.filter((p) => p.category === g).sort((a, b) => (a.order ?? 1e6) - (b.order ?? 1e6)));
   writeData("projects", sorted.map((p) => ({ ...p, order: (count[p.category] = (count[p.category] ?? 0) + 1) })));
   publishSoon();
+  makePreviews();
+}
+
+function makePreviews() {
+  fillPreviews(readData<Project[]>("projects"), (made, path) => change(() => {
+    const projects = readData<Project[]>("projects");
+    // The project may have changed or gone while its clip was being made.
+    if (projects.some((p) => p.id === made.id && p.video === made.video)) store(projects.map((p) => (p.id === made.id ? { ...p, preview: path } : p)));
+    else dropFiles([path]);
+  }));
 }
 
 /** Deletes an uploaded file once no project or setting uses it. */
 function dropFiles(paths: (string | undefined)[]) {
   const site = readData<SiteDetails>("site");
-  const used = new Set([site.avatar, site.hero_video, ...[...readData<Project[]>("projects"), ...readOrders()].flatMap((p) => [p.thumbnail, p.video])]);
+  const used = new Set([site.avatar, site.hero_video, ...[...readData<Project[]>("projects"), ...readOrders()].flatMap((p) => [p.thumbnail, p.video, (p as Project).preview])]);
   for (const p of paths) if (p && /^\/(images|videos)\/[\w.-]+$/.test(p) && !used.has(p)) rmSync(publicFile(p), { force: true });
 }
 
@@ -88,6 +99,7 @@ function save(id: string | null, input: ProjectInput): Result {
     format: category.layout === "trailer" ? (input.format ?? "short") : undefined,
     thumbnail,
     video,
+    preview: before?.video === video ? before?.preview : undefined,
     youtube,
     description: text(input.description, 1000) || undefined,
     client: text(input.client, 80) || undefined,
@@ -99,8 +111,9 @@ function save(id: string | null, input: ProjectInput): Result {
     // New work, and work moved to another category, goes to the front.
     order: before?.category === category.slug ? before.order : 0,
   };
+  retryPreview(row);
   store([row, ...projects.filter((p) => p.id !== row.id)]);
-  dropFiles([before?.thumbnail, before?.video]);
+  dropFiles([before?.thumbnail, before?.video, before?.preview]);
   return { ok: true, id: row.id };
 }
 
@@ -136,7 +149,7 @@ export async function deleteProject(id: string): Promise<Result> {
     const projects = readData<Project[]>("projects");
     const gone = projects.find((p) => p.id === id);
     store(projects.filter((p) => p.id !== id));
-    dropFiles([gone?.thumbnail, gone?.video]);
+    dropFiles([gone?.thumbnail, gone?.video, gone?.preview]);
     return { ok: true };
   });
 }
@@ -259,6 +272,7 @@ export async function importVideos(videos: NewJob[]): Promise<Result> {
 
 export async function getPublishState(): Promise<PublishState> {
   await requireLocal();
+  makePreviews();
   return publishState();
 }
 

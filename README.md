@@ -74,6 +74,7 @@ Admin > Fiverr orders links an order number to a project. Fiverr doesn't let web
 | `category` | Required. `cinematics`, `long-form`, `thumbnails`, `trailers` or `short-form`. |
 | `thumbnail` | `/images/...` Required for thumbnails, optional for YouTube videos. |
 | `video` | `/videos/...mp4`, or a YouTube, Vimeo, Streamable, Google Drive or .mp4 link. |
+| `preview` | A short silent clip that plays on hover. The admin makes it; leave it out. |
 | `format` | Server trailers only: `short` or `long`. |
 | `youtube` | Adds a "Watch on YouTube" button when `video` is something else. |
 | `description`, `client`, `type`, `duration`, `date` | Optional. |

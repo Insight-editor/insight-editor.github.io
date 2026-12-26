@@ -24,6 +24,8 @@ export type Project = {
   thumbnail?: string;
   /** "/videos/file.mp4" inside public, or a YouTube, Vimeo, Streamable, Google Drive or .mp4 link. */
   video?: string;
+  /** A few silent seconds that play while the card is hovered. The admin makes it. */
+  preview?: string;
   /** Adds a "Watch on YouTube" button when the video itself is hosted elsewhere. */
   youtube?: string;
   description?: string;

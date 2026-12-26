@@ -63,6 +63,9 @@ export function playable(raw: string | undefined): Playable | null {
   return /\.(mp4|webm)$/i.test(u.pathname) ? { kind: "file", src: u.href } : null;
 }
 
+/** Videos the admin can cut a hover clip from: files, Google Drive and direct links. YouTube plays its own player on hover. */
+export const clippable = (video: string | undefined) => Boolean(video) && (Boolean(driveFile(video)) || playable(video)?.kind === "file");
+
 export const DURATION = /^\d{1,3}(:[0-5]\d){1,2}$/;
 
 /** 750 seconds to "12:30". */

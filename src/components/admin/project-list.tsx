@@ -7,6 +7,7 @@ import { useRef, useState, useTransition } from "react";
 import { deleteProject, reorderProjects, setPublished } from "@/app/admin/actions";
 import { metaOf } from "@/components/site/viewer";
 import imageLoader from "@/lib/image-loader";
+import { clippable } from "@/lib/media";
 import { CATEGORIES } from "@/lib/site";
 import type { Work } from "@/lib/types";
 
@@ -30,7 +31,7 @@ function Row({ project, index, count, busy, onMove, onDrop, onToggle, onDelete }
         <span className="min-w-0">
           <span className="block truncate font-medium">{project.title}</span>
           {project.featured && <span className="mt-1 flex items-center gap-1.5 text-xs"><i className="size-1.5 bg-red" />Featured</span>}
-          <span className="mt-0.5 block truncate text-sm text-muted">{metaOf(project)}</span>
+          <span className="mt-0.5 block truncate text-sm text-muted">{[metaOf(project), clippable(project.video) && !project.preview && "No hover clip yet"].filter(Boolean).join(", ")}</span>
         </span>
       </Link>
       <button type="button" role="switch" aria-checked={live} aria-label={`Publish ${project.title}`} onClick={onToggle} disabled={busy} className="flex min-h-10 items-center gap-2.5 text-sm">

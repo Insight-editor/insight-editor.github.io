@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
 import Image from "next/image";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import imageLoader from "@/lib/image-loader";
@@ -50,17 +50,65 @@ function fly(frame: HTMLElement, id: string, back = false) {
   return frame.animate(back ? [home, away] : [away, home], { duration: back ? 420 : 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: back ? "forwards" : "none" });
 }
 
+// The page inside Drive's frame needs a moment after loading before its player accepts a click: hence the 700 ms below.
+/** The hover clip, still moving while the real player gets ready. */
+function Clip({ project, hidden }: { project: Work; hidden: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [moving, setMoving] = useState(false);
+  useEffect(() => {
+    if (hidden) ref.current?.pause();
+    else ref.current?.play().catch(() => {});
+  }, [hidden]);
+  if (!project.preview) return null;
+  return <video ref={ref} src={asset(project.preview)} muted loop autoPlay playsInline aria-hidden tabIndex={-1} onPlaying={() => setMoving(true)} className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${moving && !hidden ? "opacity-100" : "opacity-0"}`} />;
+}
+
+/**
+ * Google Drive's player can't be started from outside and takes a few seconds to load. It loads underneath,
+ * and what is drawn on top lets clicks through: the visitor's click lands on Drive's own player and starts it.
+ */
+function DrivePlayer({ project, src }: { project: Work; src: string }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    if (!loaded || started) return;
+    // Phones don't always tell that the player was tapped, so there it is shown as soon as it's ready.
+    if (matchMedia("(pointer: coarse)").matches) return setStarted(true);
+    const t = setInterval(() => { if (document.activeElement === frame.current) setStarted(true); }, 100);
+    return () => clearInterval(t);
+  }, [loaded, started]);
+  return (
+    <>
+      <iframe ref={frame} src={src} title={project.title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" onLoad={() => setTimeout(() => setLoaded(true), 700)} className="absolute inset-0 h-full w-full border-0 bg-black" />
+      <div aria-hidden data-cover={started ? "gone" : loaded ? "ready" : "loading"} className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${started ? "opacity-0" : ""}`}>
+        {project.picture && <Image src={project.picture.src} alt="" fill loading="eager" sizes="94vw" className="object-cover" />}
+        <Clip project={project} hidden={started} />
+        <span className="absolute inset-0 grid place-items-center">
+          <span className="flex min-h-14 items-center gap-3 rounded-sm bg-white px-6 font-medium text-ink">{loaded ? <><Play size={18} fill="currentColor" strokeWidth={0} /> Play with sound</> : <><span className="waiting" /> Loading video</>}</span>
+        </span>
+      </div>
+    </>
+  );
+}
+
 function Player({ project }: { project: Work }) {
   const [shown, setShown] = useState(false);
   const play = playOf(project);
   if (!play) return null;
-  const look = `absolute inset-0 h-full w-full border-0 bg-black transition-opacity duration-500 ${shown ? "opacity-100" : "opacity-0"}`;
-  // Both start paused: nothing on this site makes a sound until someone presses play.
-  return play.kind === "embed" ? (
-    <iframe src={play.src} title={project.title} allow="fullscreen; picture-in-picture; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" onLoad={() => setShown(true)} className={look} />
-  ) : (
-    <video src={asset(play.src)} poster={project.picture ? imageLoader({ src: project.picture.src, width: 1440 }) : undefined} controls playsInline preload="metadata"
-      ref={(el) => { if (el && el.readyState > 0) setShown(true); }} onLoadedMetadata={() => setShown(true)} onError={() => setShown(true)} className={`${look} object-contain`} />
+  if (play.kind === "embed" && play.src.startsWith("https://drive.google.com/")) return <DrivePlayer project={project} src={play.src} />;
+  const look = `absolute inset-0 h-full w-full border-0 bg-black transition-opacity duration-300 ${shown ? "opacity-100" : "opacity-0"}`;
+  // The click that opened this is a request to watch, so the video starts right away. Nothing makes a sound before a click.
+  return (
+    <>
+      <Clip project={project} hidden={shown} />
+      {play.kind === "embed" ? (
+        <iframe src={youtubeId(project.video) || youtubeId(project.youtube) ? `${play.src}&autoplay=1` : play.src} title={project.title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" onLoad={() => setShown(true)} className={look} />
+      ) : (
+        <video src={asset(play.src)} controls autoPlay playsInline preload="auto" onPlaying={() => setShown(true)} onError={() => setShown(true)}
+          ref={(el) => { if (el) setTimeout(() => { if (el.isConnected && el.paused) setShown(true); }, 2500); }} className={`${look} object-contain`} />
+      )}
+    </>
   );
 }
 
@@ -98,11 +146,11 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
-  // The player loads after the frame has landed, so a heavy embed can't make the movement stutter.
+  // The player starts loading while the frame is still flying. The short wait skips projects that are only passed with the arrow keys.
   useEffect(() => {
     if (!state) return;
     setSettled(false);
-    const t = setTimeout(() => setSettled(true), calm() ? 0 : state.step ? 380 : 620);
+    const t = setTimeout(() => setSettled(true), calm() ? 0 : 160);
     for (const by of [1, -1]) {
       const next = state.items[(state.index + by + state.items.length) % state.items.length];
       if (next.picture) new window.Image().src = imageLoader({ src: next.picture.src, width: 1440 });
