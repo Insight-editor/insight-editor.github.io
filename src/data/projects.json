@@ -1,12 +1,21 @@
 [
   {
+    "id": "the-wither-storm",
+    "title": "The Wither Storm",
+    "category": "thumbnails",
+    "thumbnail": "/images/21.jpg",
+    "featured": false,
+    "published": true,
+    "order": 1
+  },
+  {
     "id": "the-sneaky-villager",
     "title": "The Sneaky Villager",
     "category": "thumbnails",
     "thumbnail": "/images/51515.jpg",
     "featured": false,
     "published": true,
-    "order": 1
+    "order": 2
   },
   {
     "id": "the-ocean-hunt",
@@ -15,7 +24,7 @@
     "thumbnail": "/images/backup-big-wala-upscayl-2x-digital-art-4x.png",
     "featured": false,
     "published": true,
-    "order": 2
+    "order": 3
   },
   {
     "id": "the-gun-battle",
@@ -24,7 +33,7 @@
     "thumbnail": "/images/bzz.jpg",
     "featured": false,
     "published": true,
-    "order": 3
+    "order": 4
   },
   {
     "id": "glowing-cave",
@@ -33,7 +42,7 @@
     "thumbnail": "/images/dune1.jpg",
     "featured": false,
     "published": true,
-    "order": 4
+    "order": 5
   },
   {
     "id": "the-battle",
@@ -42,7 +51,7 @@
     "thumbnail": "/images/nice-thu4141mb.jpg",
     "featured": false,
     "published": true,
-    "order": 5
+    "order": 6
   },
   {
     "id": "the-king-s-war",
@@ -51,7 +60,7 @@
     "thumbnail": "/images/vzzz.jpg",
     "featured": false,
     "published": true,
-    "order": 6
+    "order": 7
   },
   {
     "id": "they-lied",
@@ -60,7 +69,7 @@
     "thumbnail": "/images/zbzbb.jpg",
     "featured": false,
     "published": true,
-    "order": 7
+    "order": 8
   },
   {
     "id": "ultimate-powers-series",
@@ -69,7 +78,7 @@
     "thumbnail": "/images/ultimate-powers-series.jpg",
     "featured": false,
     "published": true,
-    "order": 8
+    "order": 9
   },
   {
     "id": "strongest",
@@ -78,7 +87,7 @@
     "thumbnail": "/images/strongest.png",
     "featured": false,
     "published": true,
-    "order": 9
+    "order": 10
   },
   {
     "id": "oblivion-smp",
@@ -87,7 +96,7 @@
     "thumbnail": "/images/oblivion-smp.jpg",
     "featured": false,
     "published": true,
-    "order": 10
+    "order": 11
   },
   {
     "id": "god-armor",
@@ -96,7 +105,7 @@
     "thumbnail": "/images/god-armor.jpg",
     "featured": false,
     "published": true,
-    "order": 11
+    "order": 12
   },
   {
     "id": "illegal-chicken",
@@ -105,7 +114,7 @@
     "thumbnail": "/images/illegal-chicken.jpg",
     "featured": false,
     "published": true,
-    "order": 12
+    "order": 13
   },
   {
     "id": "ruined",
@@ -114,7 +123,7 @@
     "thumbnail": "/images/ruined.jpg",
     "featured": false,
     "published": true,
-    "order": 13
+    "order": 14
   },
   {
     "id": "sharpness-x-sword",
@@ -123,7 +132,7 @@
     "thumbnail": "/images/sharpness-x-sword.jpg",
     "featured": false,
     "published": true,
-    "order": 14
+    "order": 15
   },
   {
     "id": "final-silent-smp-application-for-client",
