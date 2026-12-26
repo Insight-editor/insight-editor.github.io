@@ -1,5 +1,17 @@
 [
   {
+    "id": "final-silent-smp-application-for-client",
+    "title": "final silent smp application for client",
+    "category": "trailers",
+    "format": "long",
+    "thumbnail": "/images/final-silent-smp-application-for-client-poster.jpg",
+    "video": "/videos/final-silent-smp-application-for-client.mp4",
+    "duration": "1:09",
+    "featured": false,
+    "published": true,
+    "order": 1
+  },
+  {
     "id": "this-youtuber-called-me-bad-at-minecraft-so-i-prov",
     "title": "This YouTuber called me bad at MINECRAFT so I proved him wrong",
     "category": "long-form",
