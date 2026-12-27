@@ -1,5 +1,19 @@
 [
   {
+    "id": "cherry-blossom-cinematics",
+    "title": "cherry blossom cinematics",
+    "category": "cinematics",
+    "thumbnail": "/images/cherry-blossom-cinematics-poster.jpg",
+    "video": "/videos/cherry-blossom-cinematics.mp4",
+    "music": "calm",
+    "duration": "1:35",
+    "featured": false,
+    "published": true,
+    "order": 1,
+    "preview": "/videos/cherry-blossom-cinematics-clip-9540bc.mp4",
+    "silent": true
+  },
+  {
     "id": "final-character-build-cinematics",
     "title": "final character build cinematics",
     "category": "cinematics",
@@ -9,7 +23,7 @@
     "duration": "2:20",
     "featured": false,
     "published": true,
-    "order": 1,
+    "order": 2,
     "preview": "/videos/final-character-build-cinematics-clip-1d85e2.mp4"
   },
   {
@@ -21,7 +35,7 @@
     "duration": "3:24",
     "featured": false,
     "published": true,
-    "order": 2,
+    "order": 3,
     "preview": "/videos/final-build-cinematics-clip-c1f2f1.mp4",
     "silent": true
   },
@@ -33,7 +47,7 @@
     "video": "https://drive.google.com/file/d/19TYg_jtlAPdgvueRkNLlUSJUuzHT-YwY/view",
     "featured": false,
     "published": true,
-    "order": 3,
+    "order": 4,
     "preview": "/videos/the-empty-city-cinematics-preview-8a1e8d.mp4",
     "silent": true
   },
