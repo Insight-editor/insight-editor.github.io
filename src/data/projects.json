@@ -27,6 +27,20 @@
     "order": 2
   },
   {
+    "id": "dominion-smp-server-trailer",
+    "title": "Dominion Smp server trailer",
+    "category": "trailers",
+    "format": "short",
+    "thumbnail": "/images/final-short-poster.jpg",
+    "video": "/videos/final-short.mp4",
+    "music": "none",
+    "duration": "0:49",
+    "featured": false,
+    "published": true,
+    "order": 3,
+    "preview": "/videos/dominion-smp-server-trailer-clip-6f1f3d.mp4"
+  },
+  {
     "id": "final-arcade-mc-trailer",
     "title": "final arcade mc trailer",
     "category": "trailers",
@@ -36,7 +50,7 @@
     "music": "none",
     "featured": false,
     "published": true,
-    "order": 3
+    "order": 4
   },
   {
     "id": "dragon-video-for-client",
