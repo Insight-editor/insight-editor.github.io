@@ -1,5 +1,30 @@
 [
   {
+    "id": "final-build-cinematics",
+    "title": "final build cinematics",
+    "category": "cinematics",
+    "thumbnail": "/images/final-build-cinematics-poster.jpg",
+    "video": "/videos/final-build-cinematics.mp4",
+    "duration": "3:24",
+    "featured": false,
+    "published": true,
+    "order": 1,
+    "preview": "/videos/final-build-cinematics-clip-c1f2f1.mp4",
+    "silent": true
+  },
+  {
+    "id": "the-empty-city-cinematics",
+    "title": "The Empty City Cinematics",
+    "category": "cinematics",
+    "thumbnail": "/images/the-empty-city-cinematics.jpg",
+    "video": "https://drive.google.com/file/d/19TYg_jtlAPdgvueRkNLlUSJUuzHT-YwY/view",
+    "featured": false,
+    "published": true,
+    "order": 2,
+    "preview": "/videos/the-empty-city-cinematics-preview-8a1e8d.mp4",
+    "silent": true
+  },
+  {
     "id": "final-silent-smp-application-for-client",
     "title": "final silent smp application for client",
     "category": "trailers",
@@ -103,18 +128,6 @@
     "published": true,
     "order": 4,
     "preview": "/videos/event-short-with-music-clip-28952a.mp4"
-  },
-  {
-    "id": "the-empty-city-cinematics",
-    "title": "The Empty City Cinematics",
-    "category": "cinematics",
-    "thumbnail": "/images/the-empty-city-cinematics.jpg",
-    "video": "https://drive.google.com/file/d/19TYg_jtlAPdgvueRkNLlUSJUuzHT-YwY/view",
-    "featured": false,
-    "published": true,
-    "order": 1,
-    "preview": "/videos/the-empty-city-cinematics-preview-8a1e8d.mp4",
-    "silent": true
   },
   {
     "id": "this-youtuber-called-me-bad-at-minecraft-so-i-prov",
