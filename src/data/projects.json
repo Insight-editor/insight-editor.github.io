@@ -1,5 +1,18 @@
 [
   {
+    "id": "final-character-build-cinematics",
+    "title": "final character build cinematics",
+    "category": "cinematics",
+    "thumbnail": "/images/final-character-build-cinematics-poster.jpg",
+    "video": "/videos/final-character-build-cinematics.mp4",
+    "music": "none",
+    "duration": "2:20",
+    "featured": false,
+    "published": true,
+    "order": 1,
+    "preview": "/videos/final-character-build-cinematics-clip-1d85e2.mp4"
+  },
+  {
     "id": "final-build-cinematics",
     "title": "final build cinematics",
     "category": "cinematics",
@@ -8,7 +21,7 @@
     "duration": "3:24",
     "featured": false,
     "published": true,
-    "order": 1,
+    "order": 2,
     "preview": "/videos/final-build-cinematics-clip-c1f2f1.mp4",
     "silent": true
   },
@@ -20,7 +33,7 @@
     "video": "https://drive.google.com/file/d/19TYg_jtlAPdgvueRkNLlUSJUuzHT-YwY/view",
     "featured": false,
     "published": true,
-    "order": 2,
+    "order": 3,
     "preview": "/videos/the-empty-city-cinematics-preview-8a1e8d.mp4",
     "silent": true
   },
